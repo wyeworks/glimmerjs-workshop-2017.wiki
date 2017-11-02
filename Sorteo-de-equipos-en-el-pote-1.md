@@ -74,7 +74,6 @@ export default class DrawPot extends Component {
 
 Cuando probamos estos cambios, en realidad vemos que al cliquear en el botón no se despliega el nombre del equipo sorteado. Si abrimos la consola de desarrollo vemos una excepción `UntrackedPropertyError`:
 
-[img]https://i.imgur.com/pbsWJlu.png[/img]
-[UntrackedPropertyError](https://i.imgur.com/pbsWJlu.png)
+![](https://i.imgur.com/pbsWJlu.png)
 
 
