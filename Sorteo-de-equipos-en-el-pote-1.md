@@ -76,4 +76,28 @@ Cuando probamos estos cambios, en realidad vemos que al cliquear en el botón no
 
 ![](https://i.imgur.com/pbsWJlu.png)
 
+La solución a este problema es marcar la propiedad `selectedTeam` como _tracked_. De esta forma, Glimmer sabe que debe actualizar el DOM cada vez que el valor de `selectedTeam` es modificado.
+
+El archivo `src/ui/components/DrawPot/component.ts` debe quedar así:
+
+```hbs
+import Component, { tracked } from '@glimmer/component';
+
+export default class DrawPot extends Component {
+  @tracked selectedTeam: string
+
+  draw() {
+    this.selectedTeam = this._drawTeam();
+  }
+
+  _drawTeam(): string {
+    const teams: string[] = this.args.teams;
+    const randomIndex = Math.floor(Math.random() * teams.length);
+
+    return teams[randomIndex];
+  }
+};
+```
+
+
 
