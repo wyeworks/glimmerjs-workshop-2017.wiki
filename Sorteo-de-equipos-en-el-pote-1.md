@@ -80,7 +80,7 @@ La solución a este problema es marcar la propiedad `selectedTeam` como _tracked
 
 El archivo `src/ui/components/DrawPot/component.ts` debe quedar así:
 
-```hbs
+```ts
 import Component, { tracked } from '@glimmer/component';
 
 export default class DrawPot extends Component {
@@ -99,5 +99,47 @@ export default class DrawPot extends Component {
 };
 ```
 
+## Permitir sortear una sola vez
+
+Una vez que se haya sorteado un equipo vamos a deshabilitar el botón. Editamos la línea donde tenemos definido el botón en el archivo `src/ui/components/DrawPot/template.hbs`, agregando el atributo `disabled`:
+
+```hbs
+...
+
+<button onclick={{action draw}} disabled={{drawDone}}>Draw!</button>
+
+...
+```
+
+Ahora necesitamos que el componente tenga una propiedad `drawDone` cuyo valor inicial sea `false` y pase a ser `true` cuando se sortea el equipo. Como es un valor que se puede deducir a partir de la propiedad `selectedTeam` vamos a implementar una función que devuelva ese valor y usar el `get` de ES5 para que se exponga como una propiedad de la clase del componente.
+
+En el archivo `src/ui/components/DrawPot/component.ts` agregamos las siguientes líneas de código:
+
+```ts
+    draw() {
+      ...
+    }
+  
+    // Se agregan estas líneas
+    @tracked('selectedTeam')
+    get drawDone(): boolean {
+      return !!this.selectedTeam;
+    }
+ 
+    _drawTeam(): string {
+      ...
+    }
+```  
+
+Aquí estamos indicando que el valor de la propiedad `drawDone` se actualice cuando `selectedTeam` cambia, y de esa forma la interfaz se actualizará mostrando el nombre del país sorteado.
+
+Finalmente, vamos a mostrar el párrafo que dice "The selected team is ..." una vez que se haya sorteado el equipo. Editamos la última línea del archivo `src/ui/components/DrawPot/template.hbs` de la siguiente forma:
+
+```diff
+-<p>The selected team is <strong>{{selectedTeam}}</strong></p>
+ +{{#if drawDone}}
+ +  <p>The selected team is <strong>{{selectedTeam}}</strong></p>
+ +{{/if}} 
+```
 
 
