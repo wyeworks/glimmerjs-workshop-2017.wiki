@@ -136,10 +136,10 @@ Aquí estamos indicando que el valor de la propiedad `drawDone` se actualice cua
 Finalmente, vamos a mostrar el párrafo que dice "The selected team is ..." una vez que se haya sorteado el equipo. Editamos la última línea del archivo `src/ui/components/DrawPot/template.hbs` de la siguiente forma:
 
 ```diff
--<p>The selected team is <strong>{{selectedTeam}}</strong></p>
- +{{#if drawDone}}
- +  <p>The selected team is <strong>{{selectedTeam}}</strong></p>
- +{{/if}} 
+- <p>The selected team is <strong>{{selectedTeam}}</strong></p>
++ {{#if drawDone}}
++  <p>The selected team is <strong>{{selectedTeam}}</strong></p>
++ {{/if}} 
 ```
 
 
