@@ -21,3 +21,59 @@ export default class DrawPot extends Component {
   }
 };
 ```
+
+Comprobemos que ese código funciona bien, para luego implementar nuestra primera versión del sorteo. Para acceder a la lista de equipos en el componente se utiliza `this.args.teams`. Entonces podemos tener esta implementación (de nuevo, en `src/ui/components/DrawPot/component.ts`)
+
+```ts
+import Component from '@glimmer/component';
+
+export default class DrawPot extends Component {
+  draw() {
+    alert(`The selected team is: ${this._drawTeam()}`);
+  }
+
+  // this.args.teams tiene la lista de equipos que el componente recibe
+  // como argumento
+
+  _drawTeam(): string {
+    const teams: string[] = this.args.teams;
+    const randomIndex = Math.floor(Math.random() * teams.length);
+
+    return teams[randomIndex];
+  }
+};
+```
+
+## Mostrar el equipo que se sortea en la página
+
+Queremos que el usuario vea en la página el equipo seleccionado, para eso vamos al template del componente y agregamos la siguiente línea (en `src/ui/components/DrawPot/template.hbs`):
+
+```hbs
+...
+
+<p>The selected team is <strong>{{selectedTeam}}</strong></p>
+```
+
+Ahroa, vamos a agregar una propiedad con el nombre `selectedTeam` en el componente, editamos el archivo `src/ui/components/DrawPot/component.ts` declarando esta propiedad y modificando la función `draw()`:
+
+```ts
+...
+
+export default class DrawPot extends Component {
+  // Agregamos esta línea
+  selectedTeam: string
+
+  draw() {
+    // Cambiamos esta línea
+    this.selectedTeam = this._drawTeam();
+  }
+
+  ...
+};
+```
+
+Cuando probamos estos cambios, en realidad vemos que al cliquear en el botón no se despliega el nombre del equipo sorteado. Si abrimos la consola de desarrollo vemos una excepción `UntrackedPropertyError`:
+
+[UntrackedPropertyError](https://i.imgur.com/pbsWJlu.png)
+
+
