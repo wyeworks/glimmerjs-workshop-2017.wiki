@@ -4,7 +4,7 @@ Vamos a construir un web component para el sorteo de la Copa del Mundo 2018, pas
 
 Lista de pasos:
 
-0. [Requisitos y setup](https://github.com/wyeworks/glimmerjs-workshop-2017/wiki/0.-Requisitos-y-setup)
+[0. Requisitos y setup](https://github.com/wyeworks/glimmerjs-workshop-2017/wiki/0.-Requisitos-y-setup)
 1. Create a new GlimmerJS project
 2. Mostrar los equipos del Pote 1
 3. Sorteo de equipos en el pote
