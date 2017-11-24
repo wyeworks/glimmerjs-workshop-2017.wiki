@@ -12,4 +12,4 @@ Solución: https://github.com/wyeworks/glimmerjs-workshop-2017/commit/18557780f7
 
 Solución: https://github.com/wyeworks/glimmerjs-workshop-2017/commit/3a4b7c99aff5800c6d6a46c3c77e7a54426630b4
 
-[Desafios](https://i.imgur.com/MZkDlxO.png)
+![Desafios](https://i.imgur.com/MZkDlxO.png)
