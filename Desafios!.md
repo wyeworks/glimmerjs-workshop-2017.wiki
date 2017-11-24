@@ -10,6 +10,6 @@ Solución: https://github.com/wyeworks/glimmerjs-workshop-2017/commit/18557780f7
 
 - Tener un botón en la parte inferior que sirva para hacer reset del todo el sorteo.
 
-Solución: https://github.com/wyeworks/glimmerjs-workshop-2017/commit/3a4b7c99aff5800c6d6a46c3c77e7a54426630b4
+Solución: https://github.com/wyeworks/glimmerjs-workshop-2017/commit/168467425ad5b8180e51efd2137972c0782ef159
 
 ![Desafios](https://i.imgur.com/MZkDlxO.png)
